@@ -1566,3 +1566,32 @@ tbody tr:last-child td {
     }
 
 }
+.menu-footer form {
+    margin: 0;
+    width: 100%;
+}
+
+.btn-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #cbd5e1;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.btn-logout svg {
+    width: 20px;
+    height: 20px;
+}

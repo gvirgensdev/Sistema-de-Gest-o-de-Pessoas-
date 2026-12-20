@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -73,31 +72,30 @@
                             <div class="acoes">
 
                                 <a href="{{ url_for('funcionarios_departamento', id=departamento[0]) }}"
-                                   class="btn-primary btn-icon"
-                                   title="Visualizar funcionários"
-                                   aria-label="Visualizar funcionários">
+                                    class="btn-primary btn-icon" title="Visualizar funcionários"
+                                    aria-label="Visualizar funcionários">
 
                                     <i data-lucide="users"></i>
 
                                 </a>
 
-                                <a href="/editar_departamento/{{ departamento[0] }}"
-                                   class="btn-edit btn-icon"
-                                   title="Editar departamento"
-                                   aria-label="Editar departamento">
+                                <a href="/editar_departamento/{{ departamento[0] }}" class="btn-edit btn-icon"
+                                    title="Editar departamento" aria-label="Editar departamento">
 
                                     <i data-lucide="pencil"></i>
 
                                 </a>
 
                                 <form action="/excluir_departamento/{{ departamento[0] }}"
-                                      method="POST"
-                                      onsubmit="return confirm('Tem certeza que deseja excluir este departamento?')">
+                                
+                                 method="POST"
+                                 
+                                
+                                    onsubmit="return confirm('Tem certeza que deseja excluir este departamento?')">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-                                    <button type="submit"
-                                            class="btn-danger btn-icon"
-                                            title="Excluir departamento"
-                                            aria-label="Excluir departamento">
+                                    <button type="submit" class="btn-danger btn-icon" title="Excluir departamento"
+                                        aria-label="Excluir departamento">
 
                                         <i data-lucide="trash-2"></i>
 

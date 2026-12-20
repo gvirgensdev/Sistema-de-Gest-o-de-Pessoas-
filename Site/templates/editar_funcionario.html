@@ -30,6 +30,7 @@
         <div class="form-container">
 
             <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <h2 class="form-section-title">
                     <i data-lucide="user-round"></i>

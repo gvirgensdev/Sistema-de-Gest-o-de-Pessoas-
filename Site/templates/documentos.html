@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -75,34 +74,25 @@
 
                             <div class="acoes">
 
-                                <a href="/documento/{{ documento[0] }}"
-                                   class="btn-edit btn-icon"
-                                   target="_blank"
-                                   rel="noopener"
-                                   title="Visualizar documento"
-                                   aria-label="Visualizar documento">
+                                <a href="/documento/{{ documento[0] }}" class="btn-edit btn-icon" target="_blank"
+                                    rel="noopener" title="Visualizar documento" aria-label="Visualizar documento">
 
                                     <i data-lucide="eye"></i>
 
                                 </a>
 
-                                <a href="/documento/{{ documento[0] }}?download=1"
-                                   class="btn-primary btn-icon"
-                                   title="Baixar documento"
-                                   aria-label="Baixar documento">
+                                <a href="/documento/{{ documento[0] }}?download=1" class="btn-primary btn-icon"
+                                    title="Baixar documento" aria-label="Baixar documento">
 
                                     <i data-lucide="download"></i>
 
                                 </a>
 
-                                <form action="/excluir_documento/{{ documento[0] }}"
-                                      method="POST"
-                                      onsubmit="return confirm('Deseja excluir este documento?');">
-
-                                    <button type="submit"
-                                            class="btn-danger btn-icon"
-                                            title="Excluir documento"
-                                            aria-label="Excluir documento">
+                                <form action="/excluir_documento/{{ documento[0] }}" method="POST"
+                                    onsubmit="return confirm('Deseja excluir este documento?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn-danger btn-icon" title="Excluir documento"
+                                        aria-label="Excluir documento">
 
                                         <i data-lucide="trash-2"></i>
 

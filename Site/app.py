@@ -10,6 +10,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from io import BytesIO
 from flask import send_file
 from dotenv import load_dotenv
+from flask_wtf.csrf import CSRFProtect
 
 
 app = Flask(__name__)
@@ -19,7 +20,9 @@ load_dotenv()
 app.secret_key = os.environ["SECRET_KEY"]
 
 bcrypt = Bcrypt(app)
+csrf = CSRFProtect(app)
 
+BANCO_DADOS = os.path.join(app.root_path, "banco.db")
 
 app.config["UPLOAD_FOLDER"] = os.path.join(
     app.root_path, "uploads"
@@ -32,7 +35,7 @@ EXTENSOES_PERMITIDAS = {"pdf", "jpg", "jpeg", "png"}
 
 def criar_banco():
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
 
@@ -148,7 +151,7 @@ def login():
         senha = request.form["senha"]
 
 
-        conexao = sqlite3.connect("banco.db")
+        conexao = sqlite3.connect(BANCO_DADOS)
         cursor = conexao.cursor()
 
 
@@ -177,7 +180,10 @@ def login():
 
     return render_template("login.html")
 
-
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect("/")
 
 @app.route("/dashboard")
 def dashboard():
@@ -185,7 +191,7 @@ def dashboard():
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     hoje = date.today().isoformat()
@@ -353,7 +359,7 @@ def funcionarios():
         return redirect("/")
 
     
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
 
     cursor = conexao.cursor()
 
@@ -374,13 +380,13 @@ def funcionarios():
         funcionarios=funcionarios
     )
 
-@app.route("/excluir_funcionario/<int:id>")
+@app.route("/excluir_funcionario/<int:id>", methods=["POST"])
 def excluir_funcionario(id):
 
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     # Buscar funcionário antes da exclusão
@@ -462,7 +468,7 @@ def novo_funcionario():
         if not cargo or not departamento:
             return "Informe o cargo e o departamento", 400
 
-        conexao = sqlite3.connect("banco.db")
+        conexao = sqlite3.connect(BANCO_DADOS)
         cursor = conexao.cursor()
 
         cursor.execute(
@@ -520,7 +526,7 @@ def novo_funcionario():
 
         return redirect("/funcionarios")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute("SELECT * FROM cargos ORDER BY nome")
@@ -542,7 +548,7 @@ def editar_funcionario(id):
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     if request.method == "POST":
@@ -660,7 +666,7 @@ def departamentos():
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute("""
@@ -696,7 +702,7 @@ def funcionarios_departamento(id):
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute(
@@ -743,7 +749,7 @@ def novo_departamento():
         if not nome:
             return "Informe o nome do departamento", 400
 
-        conexao = sqlite3.connect("banco.db")
+        conexao = sqlite3.connect(BANCO_DADOS)
         cursor = conexao.cursor()
 
         cursor.execute(
@@ -783,7 +789,7 @@ def editar_departamento(id):
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute(
@@ -854,7 +860,7 @@ def excluir_departamento(id):
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute(
@@ -899,7 +905,7 @@ def ferias():
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
     hoje = date.today().isoformat()
 
@@ -956,7 +962,7 @@ def nova_ferias():
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     if request.method == "POST":
@@ -1053,7 +1059,7 @@ def editar_ferias(id):
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute(
@@ -1155,7 +1161,7 @@ def documentos():
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute("""
@@ -1190,7 +1196,13 @@ def novo_documento():
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    if os.getenv("DEMO_MODE") == "1":
+        return "Envio de documentos desativado no ambiente demonstrativo.", 403
+
+    if "usuario" not in session:
+        return redirect("/")
+
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     if request.method == "POST":
@@ -1277,7 +1289,7 @@ def acessar_documento(id):
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute("""
@@ -1308,7 +1320,7 @@ def excluir_documento(id):
     if "usuario" not in session:
         return redirect("/")
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute(
@@ -1419,7 +1431,7 @@ def exportar_relatorio(tipo):
 
     relatorio = relatorios[tipo]
 
-    conexao = sqlite3.connect("banco.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     cursor = conexao.cursor()
 
     cursor.execute(relatorio["consulta"])
@@ -1502,10 +1514,85 @@ def configuracoes():
         "configuracoes.html",
         usuario=session["usuario"]
     )
-    
+
+def criar_dados_demo():
+
+    if os.getenv("DEMO_MODE") != "1":
+        return
+
+    conexao = sqlite3.connect(BANCO_DADOS)
+    cursor = conexao.cursor()
+
+    cursor.execute("SELECT COUNT(*) FROM funcionarios")
+
+    if cursor.fetchone()[0] > 0:
+        conexao.close()
+        return
+
+    departamentos = [
+        ("Tecnologia", "Departamento de tecnologia"),
+        ("Financeiro", "Gestão financeira"),
+        ("Recursos Humanos", "Gestão de pessoas"),
+        ("Comercial", "Gestão comercial")
+    ]
+
+    cursor.executemany(
+        "INSERT INTO departamentos (nome, descricao) VALUES (?, ?)",
+        departamentos
+    )
+
+    funcionarios = [
+        ("Lucas Almeida", "Desenvolvedor Jr.", "Tecnologia"),
+        ("Mariana Costa", "Analista Financeiro", "Financeiro"),
+        ("Pedro Martins", "Assistente de RH", "Recursos Humanos"),
+        ("Camila Ribeiro", "Analista Comercial", "Comercial"),
+        ("Rafael Santos", "Analista de TI", "Tecnologia"),
+        ("Juliana Lima", "Assistente Administrativo", "Financeiro")
+    ]
+
+    cursor.executemany(
+        """
+        INSERT INTO funcionarios
+        (nome, cargo, departamento)
+        VALUES (?, ?, ?)
+        """,
+        funcionarios
+    )
+
+    cursor.executemany(
+        "INSERT OR IGNORE INTO cargos (nome) VALUES (?)",
+        [(funcionario[1],) for funcionario in funcionarios]
+    )
+
+    conexao.commit()
+    conexao.close()
+
+
+def criar_usuario_demo():
+
+    email = os.getenv("DEMO_EMAIL")
+    senha = os.getenv("DEMO_PASSWORD")
+
+    if not email or not senha:
+        return
+
+    conexao = sqlite3.connect(BANCO_DADOS)
+    cursor = conexao.cursor()
+
+    senha_hash = bcrypt.generate_password_hash(senha).decode("utf-8")
+
+    cursor.execute(
+        "INSERT OR IGNORE INTO usuarios (email, senha) VALUES (?, ?)",
+        (email, senha_hash)
+    )
+
+    conexao.commit()
+    conexao.close()
+
+
+criar_banco()
+criar_usuario_demo()
+criar_dados_demo()
 
 if __name__ == "__main__":
-
-    criar_banco()
-    
     app.run(debug=False)

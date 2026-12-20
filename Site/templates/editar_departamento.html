@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -30,7 +29,7 @@
         <div class="form-container">
 
             <form method="POST">
-
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <h2 class="form-section-title">
 
                     <i data-lucide="building-2"></i>
@@ -45,19 +44,13 @@
 
                         <label for="nome">Nome do departamento</label>
 
-                        <input type="text"
-                               id="nome"
-                               name="nome"
-                               value="{{ departamento[1] }}"
-                               required>
+                        <input type="text" id="nome" name="nome" value="{{ departamento[1] }}" required>
 
                     </div>
 
                 </div>
 
-                <input type="hidden"
-                       name="descricao"
-                       value="{{ departamento[2] or '' }}">
+                <input type="hidden" name="descricao" value="{{ departamento[2] or '' }}">
 
                 <div class="form-actions">
 

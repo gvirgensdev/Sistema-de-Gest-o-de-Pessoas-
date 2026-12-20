@@ -1,4 +1,3 @@
-   
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -78,24 +77,26 @@
 
                             <div class="acoes">
 
-                                <a href="/editar_funcionario/{{ funcionario[0] }}"
-                                   class="btn-edit btn-icon"
-                                   title="Editar funcionário"
-                                   aria-label="Editar funcionário">
+                                <a href="/editar_funcionario/{{ funcionario[0] }}" class="btn-edit btn-icon"
+                                    title="Editar funcionário" aria-label="Editar funcionário">
 
                                     <i data-lucide="pencil"></i>
 
                                 </a>
 
-                                <a href="/excluir_funcionario/{{ funcionario[0] }}"
-                                   class="btn-delete btn-icon"
-                                   title="Excluir funcionário"
-                                   aria-label="Excluir funcionário"
-                                   onclick="return confirm('Tem certeza que deseja excluir este funcionário?')">
+                                <form action="/excluir_funcionario/{{ funcionario[0] }}" method="POST"
+                                    onsubmit="return confirm('Tem certeza que deseja excluir este funcionário?')">
 
-                                    <i data-lucide="trash-2"></i>
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-                                </a>
+                                    <button type="submit" class="btn-delete btn-icon" title="Excluir funcionário"
+                                        aria-label="Excluir funcionário">
+
+                                        <i data-lucide="trash-2"></i>
+
+                                    </button>
+
+                                </form>
 
                             </div>
 
