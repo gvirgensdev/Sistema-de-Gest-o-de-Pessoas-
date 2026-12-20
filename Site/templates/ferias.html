@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Férias - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Gestão de férias</h1>
+
+            <p>Gerenciamento dos períodos de férias dos colaboradores.</p>
+
+        </header>
+
+        <div class="table-container">
+
+            <div class="table-header">
+
+                <h2>Registros de férias</h2>
+
+                <a href="/nova_ferias" class="btn-primary">
+
+                    <i data-lucide="calendar-plus"></i>
+
+                    Programar férias
+
+                </a>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Funcionário</th>
+                        <th>Departamento</th>
+                        <th>Início</th>
+                        <th>Término</th>
+                        <th>Dias</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for registro in ferias %}
+
+                    <tr>
+
+                        <td>{{ registro[1] }}</td>
+
+                        <td>{{ registro[2] }}</td>
+
+                        <td>{{ registro[3][8:10] }}/{{ registro[3][5:7] }}/{{ registro[3][0:4] }}</td>
+
+                        <td>{{ registro[4][8:10] }}/{{ registro[4][5:7] }}/{{ registro[4][0:4] }}</td>
+
+                        <td>{{ registro[5] }}</td>
+
+                        <td>
+
+                            {% if registro[6] == "Programadas" %}
+
+                                <span class="status-badge status-programadas">
+                                    Programadas
+                                </span>
+
+                            {% elif registro[6] == "Em andamento" %}
+
+                                <span class="status-badge status-andamento">
+                                    Em andamento
+                                </span>
+
+                            {% elif registro[6] == "Concluídas" %}
+
+                                <span class="status-badge status-concluidas">
+                                    Concluídas
+                                </span>
+
+                            {% elif registro[6] == "Canceladas" %}
+
+                                <span class="status-badge status-canceladas">
+                                    Canceladas
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge">
+                                    {{ registro[6] }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <div class="acoes">
+
+                                <a href="/editar_ferias/{{ registro[0] }}"
+                                   class="btn-edit btn-icon"
+                                   title="Editar férias"
+                                   aria-label="Editar férias">
+
+                                    <i data-lucide="pencil"></i>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty-state">
+
+                            Nenhum registro de férias cadastrado.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

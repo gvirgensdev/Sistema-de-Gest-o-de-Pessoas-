@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="dashboard-header">
+
+            <h1>Dashboard</h1>
+
+            <p> Bem-vindo ao sistema de gestão de Recursos Humanos..</p>
+
+        </header>
+
+        <div class="cards">
+
+            <div class="card dashboard-card">
+
+                <div class="card-icon">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <div>
+                    <h3>Funcionários</h3>
+                    <p>{{ total_funcionarios }}</p>
+                </div>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+                <div class="card-icon">
+                    <i data-lucide="building-2"></i>
+                </div>
+
+                <div>
+                    <h3>Departamentos</h3>
+                    <p>{{ total_departamentos }}</p>
+                </div>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+                <div class="card-icon">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+
+                <div>
+                    <h3>Em férias</h3>
+                    <p>{{ total_em_ferias }}</p>
+                </div>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+                <div class="card-icon">
+                    <i data-lucide="calendar-clock"></i>
+                </div>
+
+                <div>
+                    <h3>Férias programadas</h3>
+                    <p>{{ total_ferias_programadas }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Gráficos -->
+
+        <div class="dashboard-charts">
+
+            <div class="table-container">
+
+                <h2>Funcionários por departamento</h2>
+
+                <canvas id="graficoDepartamentos"></canvas>
+
+            </div>
+
+            <div class="table-container">
+
+                <h2>Situação dos funcionários</h2>
+
+                <canvas id="graficoFerias"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- Notificações -->
+
+        <div class="table-container">
+
+            <h2 class="section-title">
+                <i data-lucide="bell"></i>
+                Alertas e notificações
+            </h2>
+
+            <div class="alertas-dashboard">
+
+                <div class="alerta-item">
+
+                    <div class="alerta-icon">
+                        <i data-lucide="calendar-clock"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>Férias próximas</h3>
+
+                        <p>
+                            {{ alerta_proximas_ferias }} programação(ões)
+                            para os próximos 7 dias.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="alerta-item">
+
+                    <div class="alerta-icon">
+                        <i data-lucide="calendar-check"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>Término de férias</h3>
+
+                        <p>
+                            {{ alerta_retorno_ferias }} funcionário(s)
+                            com férias terminando em até 7 dias.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="alerta-item">
+
+                    <div class="alerta-icon">
+                        <i data-lucide="user-plus"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>Admissões recentes</h3>
+
+                        <p>
+                            {{ alerta_admissoes }} funcionário(s)
+                            admitido(s) nos últimos 30 dias.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Próximas férias -->
+
+        <div class="table-container">
+
+            <h2 class="section-title">
+                <i data-lucide="calendar-days"></i>
+                Próximas férias
+            </h2>
+
+            <p>Programações para os próximos 30 dias.</p>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Funcionário</th>
+                        <th>Departamento</th>
+                        <th>Início</th>
+                        <th>Término</th>
+                        <th>Dias</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for ferias in proximas_ferias %}
+
+                    <tr>
+
+                        <td>{{ ferias[0] }}</td>
+
+                        <td>{{ ferias[1] }}</td>
+
+                        <td>{{ ferias[2][8:10] }}/{{ ferias[2][5:7] }}/{{ ferias[2][0:4] }}</td>
+
+                        <td>{{ ferias[3][8:10] }}/{{ ferias[3][5:7] }}/{{ ferias[3][0:4] }}</td>
+
+                        <td>{{ ferias[4] }} dias</td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            Nenhum período de férias programado para os próximos 30 dias.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Atividades recentes -->
+
+        <div class="table-container">
+
+            <h2 class="section-title">
+                <i data-lucide="history"></i>
+                Atividades recentes
+            </h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Atividade</th>
+                        <th>Descrição</th>
+                        <th>Responsável</th>
+                        <th>Data e horário</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for atividade in atividades_recentes %}
+
+                    <tr>
+                        <td>{{ atividade[0] }}</td>
+                        <td>{{ atividade[1] }}</td>
+                        <td>{{ atividade[2] }}</td>
+                        <td>{{ atividade[3] }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            Nenhuma atividade registrada ainda.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script id="dadosDashboard" type="application/json">
+        {
+            "departamentos": {{ nomes_departamentos | tojson }},
+            "quantidades": {{ quantidade_funcionarios | tojson }},
+            "totalFuncionarios": {{ total_funcionarios | tojson }},
+            "emFerias": {{ total_em_ferias | tojson }}
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

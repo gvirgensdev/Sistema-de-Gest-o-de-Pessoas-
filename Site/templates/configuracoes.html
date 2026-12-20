@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Configurações - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Configurações</h1>
+
+            <p>Preferências e informações do sistema.</p>
+
+        </header>
+
+        <div class="configuracoes-container">
+
+            <section class="table-container">
+
+                <h2 class="section-title">
+
+                    <i data-lucide="user-circle"></i>
+
+                    Minha conta
+
+                </h2>
+
+                <div class="config-item">
+
+                    <span>E-mail do usuário</span>
+
+                    <strong>{{ usuario }}</strong>
+
+                </div>
+
+                <div class="config-item">
+
+                    <span>Status da sessão</span>
+
+                    <span class="status-badge status-concluidas">
+                        Conectado
+                    </span>
+
+                </div>
+
+            </section>
+
+            <section class="table-container">
+
+                <h2 class="section-title">
+
+                    <i data-lucide="settings"></i>
+
+                    Configurações gerais
+
+                </h2>
+
+                <div class="config-item">
+
+                    <span>Nome do sistema</span>
+
+                    <strong>CONTAX</strong>
+
+                </div>
+
+                <div class="config-item">
+
+                    <span>Idioma</span>
+
+                    <strong>Português (Brasil)</strong>
+
+                </div>
+
+                <div class="config-item">
+
+                    <span>Formato de data</span>
+
+                    <strong>DD/MM/AAAA</strong>
+
+                </div>
+
+            </section>
+
+            <section class="table-container">
+
+                <h2 class="section-title">
+
+                    <i data-lucide="info"></i>
+
+                    Sobre o sistema
+
+                </h2>
+
+                <div class="config-item">
+
+                    <span>Versão</span>
+
+                    <strong>1.0.0</strong>
+
+                </div>
+
+                <div class="config-item">
+
+                    <span>Desenvolvido por</span>
+
+                    <strong>Gabriel das Virgens</strong>
+
+                </div>
+
+                <div class="config-tecnologias">
+
+                    <h3>Tecnologias utilizadas</h3>
+
+                    <div class="tecnologias-lista">
+
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>SQLite</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="config-footer">
+
+                CONTAX — Sistema de Gestão de Pessoas
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

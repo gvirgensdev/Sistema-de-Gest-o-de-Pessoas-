@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Documentos - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Documentos</h1>
+
+            <p>Gerenciamento dos documentos dos colaboradores.</p>
+
+        </header>
+
+        <div class="table-container">
+
+            <div class="table-header">
+
+                <h2>Documentos cadastrados</h2>
+
+                <a href="/novo_documento" class="btn-primary">
+
+                    <i data-lucide="file-plus"></i>
+
+                    Novo documento
+
+                </a>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Funcionário</th>
+                        <th>Tipo de documento</th>
+                        <th>Arquivo</th>
+                        <th>Data de envio</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for documento in documentos %}
+
+                    <tr>
+
+                        <td>{{ documento[1] }}</td>
+
+                        <td>{{ documento[2] }}</td>
+
+                        <td>{{ documento[3] }}</td>
+
+                        <td>{{ documento[4][8:10] }}/{{ documento[4][5:7] }}/{{ documento[4][0:4] }}</td>
+
+                        <td>
+
+                            <div class="acoes">
+
+                                <a href="/documento/{{ documento[0] }}"
+                                   class="btn-edit btn-icon"
+                                   target="_blank"
+                                   rel="noopener"
+                                   title="Visualizar documento"
+                                   aria-label="Visualizar documento">
+
+                                    <i data-lucide="eye"></i>
+
+                                </a>
+
+                                <a href="/documento/{{ documento[0] }}?download=1"
+                                   class="btn-primary btn-icon"
+                                   title="Baixar documento"
+                                   aria-label="Baixar documento">
+
+                                    <i data-lucide="download"></i>
+
+                                </a>
+
+                                <form action="/excluir_documento/{{ documento[0] }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Deseja excluir este documento?');">
+
+                                    <button type="submit"
+                                            class="btn-danger btn-icon"
+                                            title="Excluir documento"
+                                            aria-label="Excluir documento">
+
+                                        <i data-lucide="trash-2"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="5" class="empty-state">
+
+                            Nenhum documento cadastrado.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

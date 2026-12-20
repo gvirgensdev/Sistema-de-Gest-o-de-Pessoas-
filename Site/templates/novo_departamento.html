@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Novo departamento - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Novo departamento</h1>
+
+            <p>Cadastro de departamentos da organização.</p>
+
+        </header>
+
+        <div class="form-container">
+
+            <form method="POST">
+
+                <h2 class="form-section-title">
+
+                    <i data-lucide="building-2"></i>
+
+                    Dados do departamento
+
+                </h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="nome">Nome do departamento</label>
+
+                        <input type="text"
+                               name="nome"
+                               id="nome"
+                               placeholder="Ex.: Recursos Humanos"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/departamentos" class="btn-secondary">
+
+                        <i data-lucide="arrow-left"></i>
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn-primary">
+
+                        <i data-lucide="save"></i>
+
+                        Salvar departamento
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar funcionário - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Editar funcionário</h1>
+
+            <p>Atualização dos dados de {{ funcionario[1] }}.</p>
+
+        </header>
+
+        <div class="form-container">
+
+            <form method="POST">
+
+                <h2 class="form-section-title">
+                    <i data-lucide="user-round"></i>
+                    Dados pessoais
+                </h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="nome">Nome completo</label>
+
+                        <input type="text"
+                               name="nome"
+                               id="nome"
+                               value="{{ funcionario[1] }}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="cpf">CPF</label>
+
+                        <input type="text"
+                               name="cpf"
+                               id="cpf"
+                               value="{{ funcionario[2] or '' }}"
+                               placeholder="000.000.000-00">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="telefone">Telefone</label>
+
+                        <input type="tel"
+                               name="telefone"
+                               id="telefone"
+                               value="{{ funcionario[6] or '' }}"
+                               placeholder="(00) 00000-0000">
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="email">E-mail</label>
+
+                        <input type="email"
+                               name="email"
+                               id="email"
+                               value="{{ funcionario[7] or '' }}">
+
+                    </div>
+
+                </div>
+
+                <h2 class="form-section-title">
+                    <i data-lucide="briefcase-business"></i>
+                    Dados profissionais
+                </h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="cargo">Cargo</label>
+
+                        <select name="cargo" id="cargo" required>
+
+                            <option value="">Selecione um cargo</option>
+
+                            {% for cargo in cargos %}
+
+                            <option value="{{ cargo[1] }}"
+                                {% if cargo[1] == funcionario[3] %}selected{% endif %}>
+
+                                {{ cargo[1] }}
+
+                            </option>
+
+                            {% endfor %}
+
+                            <option value="novo">
+                                + Adicionar novo cargo
+                            </option>
+
+                        </select>
+
+                        <div id="campo_novo_cargo" style="display: none;">
+
+                            <label for="novo_cargo">
+                                Nome do novo cargo
+                            </label>
+
+                            <input type="text"
+                                   name="novo_cargo"
+                                   id="novo_cargo"
+                                   placeholder="Digite o cargo">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="departamento">Departamento</label>
+
+                        <select name="departamento"
+                                id="departamento"
+                                required>
+
+                            <option value="">
+                                Selecione um departamento
+                            </option>
+
+                            {% for departamento in departamentos %}
+
+                            <option value="{{ departamento[1] }}"
+                                {% if departamento[1] == funcionario[4] %}selected{% endif %}>
+
+                                {{ departamento[1] }}
+
+                            </option>
+
+                            {% endfor %}
+
+                            <option value="novo">
+                                + Adicionar novo departamento
+                            </option>
+
+                        </select>
+
+                        <div id="campo_novo_departamento" style="display: none;">
+
+                            <label for="novo_departamento">
+                                Nome do novo departamento
+                            </label>
+
+                            <input type="text"
+                                   name="novo_departamento"
+                                   id="novo_departamento"
+                                   placeholder="Digite o departamento">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="data_admissao">
+                            Data de admissão
+                        </label>
+
+                        <input type="date"
+                               name="data_admissao"
+                               id="data_admissao"
+                               value="{{ funcionario[5] or '' }}">
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/funcionarios" class="btn-secondary">
+
+                        <i data-lucide="arrow-left"></i>
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn-primary">
+
+                        <i data-lucide="save"></i>
+
+                        Salvar alterações
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

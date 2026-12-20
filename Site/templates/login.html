@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="login-body">
+
+    <main class="login-container">
+
+        <div class="login-box">
+
+            <div class="logo-area">
+
+                <img src="{{ url_for('static', filename='assets/logotipo.png') }}"
+                     alt="CONTAX"
+                     class="login-logo">
+
+                <p class="login-subtitle">
+
+                    Gestão inteligente de pessoas
+
+                </p>
+
+            </div>
+
+            <form method="POST">
+
+                <label for="email">E-mail</label>
+
+                <input type="email"
+                       name="email"
+                       id="email"
+                       placeholder="Digite seu e-mail"
+                       autocomplete="username"
+                       required>
+
+                <label for="senha">Senha</label>
+
+                <div class="password-area">
+
+                    <input type="password"
+                           id="senha"
+                           name="senha"
+                           placeholder="Digite sua senha"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            id="alternarSenha"
+                            class="password-toggle"
+                            aria-label="Mostrar senha">
+
+                        <i data-lucide="eye"></i>
+
+                    </button>
+
+                </div>
+
+                <button type="submit" class="btn-primary">
+
+                    Entrar
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+
+</html>

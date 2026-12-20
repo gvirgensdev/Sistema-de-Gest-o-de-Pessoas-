@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programar férias - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Programar férias</h1>
+
+            <p>Agendamento de férias dos colaboradores.</p>
+
+        </header>
+
+        <div class="form-container">
+
+            <form method="POST">
+
+                <h2 class="form-section-title">
+
+                    <i data-lucide="user-round"></i>
+
+                    Colaborador
+
+                </h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="funcionario_id">Funcionário</label>
+
+                        <select name="funcionario_id"
+                                id="funcionario_id"
+                                required>
+
+                            <option value="">
+                                Selecione um funcionário
+                            </option>
+
+                            {% for funcionario in funcionarios %}
+
+                            <option value="{{ funcionario[0] }}">
+                                {{ funcionario[1] }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <h2 class="form-section-title">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    Período de férias
+
+                </h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="data_inicio">Data de início</label>
+
+                        <input type="date"
+                               name="data_inicio"
+                               id="data_inicio"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="data_fim">Data de término</label>
+
+                        <input type="date"
+                               name="data_fim"
+                               id="data_fim"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="quantidade_dias">
+                            Quantidade de dias
+                        </label>
+
+                        <input type="text"
+                               id="quantidade_dias"
+                               placeholder="Cálculo automático"
+                               readonly>
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="observacoes">Observações</label>
+
+                        <textarea name="observacoes"
+                                  id="observacoes"
+                                  rows="4"
+                                  placeholder="Informações adicionais sobre as férias"></textarea>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/ferias" class="btn-secondary">
+
+                        <i data-lucide="arrow-left"></i>
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn-primary">
+
+                        <i data-lucide="calendar-check"></i>
+
+                        Salvar férias
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

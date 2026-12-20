@@ -1,0 +1,86 @@
+<header class="mobile-header">
+
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir ou fechar menu" aria-controls="sidebar"
+        aria-expanded="false">
+
+        <i data-lucide="menu"></i>
+
+    </button>
+
+    <img src="{{ url_for('static', filename='assets/logotipo.png') }}" alt="CONTAX">
+
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<div class="sidebar" id="sidebar">
+
+
+    <div class="logo-menu">
+
+        <img src="{{ url_for('static', filename='assets/logotipo.png') }}" alt="Logo CONTAX">
+
+        <span>Gestão de Pessoas</span>
+
+    </div>
+
+    <nav>
+
+        <a href="/dashboard" class="{{ 'active' if request.path == '/dashboard' else '' }}">
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+        </a>
+
+        <a href="/funcionarios" class="{{ 'active' if request.path == '/funcionarios' else '' }}">
+            <i data-lucide="users"></i>
+            Funcionários
+        </a>
+
+        <a href="/departamentos" class="{{ 'active' if request.path == '/departamentos' else '' }}">
+            <i data-lucide="building-2"></i>
+            Departamentos
+        </a>
+
+        <a href="/ferias" class="{{ 'active' if request.path == '/ferias' else '' }}">
+            <i data-lucide="calendar-days"></i>
+            Férias
+        </a>
+
+        <a href="/documentos" class="{{ 'active' if request.path == '/documentos' else '' }}">
+            <i data-lucide="folder-open"></i>
+            Documentos
+        </a>
+
+        <a href="/relatorios" class="{{ 'active' if request.path == '/relatorios' else '' }}">
+            <i data-lucide="chart-column"></i>
+            Relatórios
+        </a>
+
+    </nav>
+
+    <div class="menu-footer">
+
+        <a href="/configuracoes" class="{{ 'active' if request.path == '/configuracoes' else '' }}">
+
+            <i data-lucide="settings"></i>
+
+            Configurações
+
+        </a>
+
+        <a href="/">
+            <i data-lucide="log-out"></i>
+            Sair
+        </a>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>

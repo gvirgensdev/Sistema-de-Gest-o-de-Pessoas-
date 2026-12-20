@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Relatórios - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Relatórios</h1>
+
+            <p>Consulte e exporte informações gerenciais do sistema.</p>
+
+        </header>
+
+        <div class="cards relatorios-cards">
+
+            <div class="card relatorio-card">
+
+                <div class="card-icon">
+
+                    <i data-lucide="users"></i>
+
+                </div>
+
+                <h3>Funcionários</h3>
+
+                <p>
+                    Exporte os dados cadastrais e profissionais
+                    dos colaboradores da empresa.
+                </p>
+
+                <span class="relatorio-formato">
+
+                    <i data-lucide="file-spreadsheet"></i>
+
+                    Planilha Excel (.xlsx)
+
+                </span>
+
+                <a href="/exportar/funcionarios" class="btn-primary">
+
+                    <i data-lucide="download"></i>
+
+                    Exportar Excel
+
+                </a>
+
+            </div>
+
+            <div class="card relatorio-card">
+
+                <div class="card-icon">
+
+                    <i data-lucide="building-2"></i>
+
+                </div>
+
+                <h3>Departamentos</h3>
+
+                <p>
+                    Consulte a estrutura organizacional e a
+                    distribuição dos colaboradores por departamento.
+                </p>
+
+                <span class="relatorio-formato">
+
+                    <i data-lucide="file-spreadsheet"></i>
+
+                    Planilha Excel (.xlsx)
+
+                </span>
+
+                <a href="/exportar/departamentos" class="btn-primary">
+
+                    <i data-lucide="download"></i>
+
+                    Exportar Excel
+
+                </a>
+
+            </div>
+
+            <div class="card relatorio-card">
+
+                <div class="card-icon">
+
+                    <i data-lucide="calendar-days"></i>
+
+                </div>
+
+                <h3>Férias</h3>
+
+                <p>
+                    Exporte os registros, períodos e status
+                    das férias dos colaboradores.
+                </p>
+
+                <span class="relatorio-formato">
+
+                    <i data-lucide="file-spreadsheet"></i>
+
+                    Planilha Excel (.xlsx)
+
+                </span>
+
+                <a href="/exportar/ferias" class="btn-primary">
+
+                    <i data-lucide="download"></i>
+
+                    Exportar Excel
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

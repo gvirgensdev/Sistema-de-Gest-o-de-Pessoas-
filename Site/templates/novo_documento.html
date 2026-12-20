@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Novo documento - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Novo documento</h1>
+
+            <p>Adicione documentos ao cadastro dos colaboradores.</p>
+
+        </header>
+
+        <div class="form-container">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <h2 class="form-section-title">
+
+                    <i data-lucide="user-round"></i>
+
+                    Dados do colaborador
+
+                </h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="funcionario_id">Funcionário</label>
+
+                        <select name="funcionario_id"
+                                id="funcionario_id"
+                                required>
+
+                            <option value="">
+                                Selecione um funcionário
+                            </option>
+
+                            {% for funcionario in funcionarios %}
+
+                            <option value="{{ funcionario[0] }}">
+                                {{ funcionario[1] }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <h2 class="form-section-title">
+
+                    <i data-lucide="folder-open"></i>
+
+                    Dados do documento
+
+                </h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="tipo">Tipo de documento</label>
+
+                        <select name="tipo" id="tipo" required>
+
+                            <option value="">Selecione o tipo</option>
+                            <option value="RG">RG</option>
+                            <option value="CPF">CPF</option>
+                            <option value="CNH">CNH</option>
+                            <option value="Contrato">Contrato</option>
+                            <option value="Atestado">Atestado</option>
+
+                            <option value="Comprovante de residência">
+                                Comprovante de residência
+                            </option>
+
+                            <option value="Outros">Outros</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="arquivo">Arquivo</label>
+
+                        <div class="upload-area">
+
+                            <i data-lucide="cloud-upload"></i>
+
+                            <h3>Selecione um documento</h3>
+
+                            <p>Formatos permitidos: PDF, JPG, JPEG e PNG.</p>
+
+                            <input type="file"
+                                   name="arquivo"
+                                   id="arquivo"
+                                   accept=".pdf,.jpg,.jpeg,.png"
+                                   required>
+
+                            <small>Limite de envio: 10 MB por requisição.</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/documentos" class="btn-secondary">
+
+                        <i data-lucide="arrow-left"></i>
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn-primary">
+
+                        <i data-lucide="save"></i>
+
+                        Salvar documento
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

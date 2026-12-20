@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Departamentos - CONTAX</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'components/menu.html' %}
+
+    <main class="content">
+
+        <header class="page-header">
+
+            <h1>Departamentos</h1>
+
+            <p>Gerenciamento da estrutura organizacional.</p>
+
+        </header>
+
+        <div class="table-container">
+
+            <div class="table-header">
+
+                <h2>Lista de departamentos</h2>
+
+                <a href="/novo_departamento" class="btn-primary">
+
+                    <i data-lucide="plus"></i>
+
+                    Novo departamento
+
+                </a>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Departamento</th>
+                        <th>Funcionários</th>
+                        <th>Cargos</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for departamento in departamentos %}
+
+                    <tr>
+
+                        <td>{{ departamento[1] }}</td>
+
+                        <td>{{ departamento[3] }}</td>
+
+                        <td>{{ departamento[4] }}</td>
+
+                        <td>
+
+                            <div class="acoes">
+
+                                <a href="{{ url_for('funcionarios_departamento', id=departamento[0]) }}"
+                                   class="btn-primary btn-icon"
+                                   title="Visualizar funcionários"
+                                   aria-label="Visualizar funcionários">
+
+                                    <i data-lucide="users"></i>
+
+                                </a>
+
+                                <a href="/editar_departamento/{{ departamento[0] }}"
+                                   class="btn-edit btn-icon"
+                                   title="Editar departamento"
+                                   aria-label="Editar departamento">
+
+                                    <i data-lucide="pencil"></i>
+
+                                </a>
+
+                                <form action="/excluir_departamento/{{ departamento[0] }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Tem certeza que deseja excluir este departamento?')">
+
+                                    <button type="submit"
+                                            class="btn-danger btn-icon"
+                                            title="Excluir departamento"
+                                            aria-label="Excluir departamento">
+
+                                        <i data-lucide="trash-2"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="4" class="empty-state">
+                            Nenhum departamento cadastrado.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>
