@@ -1582,9 +1582,14 @@ def criar_usuario_demo():
     senha_hash = bcrypt.generate_password_hash(senha).decode("utf-8")
 
     cursor.execute(
-        "INSERT OR IGNORE INTO usuarios (email, senha) VALUES (?, ?)",
-        (email, senha_hash)
-    )
+    """
+    INSERT INTO usuarios (email, senha)
+    VALUES (?, ?)
+    ON CONFLICT(email)
+    DO UPDATE SET senha = excluded.senha
+    """,
+    (email, senha_hash)
+)
 
     conexao.commit()
     conexao.close()
